@@ -36,5 +36,17 @@
   },
   "devDependencies": {
     "react-social-icons": "^4.1.0"
+  },
+  "overrides": {
+    "underscore": ">=1.13.8",
+    "serialize-javascript": ">=7.1.3",
+    "@tootallnate/once": "2.0.1",
+    "merge": ">=2.1.1"
+  },
+  "resolutions": {
+    "underscore": ">=1.13.8",
+    "serialize-javascript": ">=7.1.3",
+    "@tootallnate/once": "2.0.1",
+    "merge": ">=2.1.1"
   }
 }
