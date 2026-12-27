@@ -25,6 +25,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # yarn.lock resolves cell via git+ssh; GitHub-hosted runners have no SSH key.
+      # Yarn clones outside the workspace, so this rewrite must be global.
+      - name: Fetch GitHub git dependencies over HTTPS
+        run: |
+          git config --global --add url."https://github.com/".insteadOf "ssh://git@github.com/"
+          git config --global --add url."https://github.com/".insteadOf "git@github.com:"
+
       - name: Check yarn.lock
         run: yarn install --frozen-lockfile
 
